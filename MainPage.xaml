@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    xmlns:toolkit="http://schemas.microsoft.com/dotnet/2022/maui/toolkit"
+    x:Class="ButtonIssue.MainPage">
+
+    <!--
+        Reproduces: [Bug] [Android] TouchBehavior crashes with MethodAccessException
+        on .NET 10 / MAUI 10.0.40 + CommunityToolkit.Maui 14.0.0
+
+        System.MethodAccessException:
+        Method `Microsoft.Maui.Platform.ViewExtensions.GetParentOfType[Android.Views.ViewGroup](Android.Views.View)'
+        is inaccessible from method `CommunityToolkit.Maui.Behaviors.TouchBehavior.OnAttachedTo(...)'
+
+        Steps to reproduce: run on Android, navigate to this page. App crashes immediately.
+        Does NOT crash on iOS.
+    -->
+
+    <Grid
+        x:Name="RootGrid"
+        Padding="30">
+
+        <Grid.Behaviors>
+            <toolkit:TouchBehavior
+                Command="{Binding TapCommand}"
+                PressedOpacity="0.5" />
+        </Grid.Behaviors>
+
+        <Label
+            Text="Tap me"
+            HorizontalOptions="Center"
+            VerticalOptions="Center"
+            FontSize="24" />
+
+    </Grid>
+
+</ContentPage>
